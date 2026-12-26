@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: 'compass' | 'magnifier' | 'pen';
+}
+const { name } = Astro.props;
+---
+
+<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+  {name === 'compass' && <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.8 5.2-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z" />}
+  {name === 'magnifier' && <path d="M10.5 3.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM15.6 15.6l5 5M7 11.5c1.2-3 2.2-3 2.3-1s.9 2 1.7.3.9 1.7 2.8.7" />}
+  {name === 'pen' && <path d="m4 16 11.5-11.5 4 4L8 20H4v-4Zm9-9 4 4M12 20h8" />}
+</svg>
+
+<style>
+  svg {
+    fill: none;
+    stroke: var(--leaf);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

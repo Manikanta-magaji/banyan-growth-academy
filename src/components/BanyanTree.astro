@@ -1,0 +1,70 @@
+---
+// Leaves are spread over three canopies using the golden angle, which gives even,
+// natural-looking spacing. Leaves that would crowd an earlier one are dropped.
+const canopies = [
+  { x: 130, y: 170, rx: 105, ry: 72, count: 34 },
+  { x: 350, y: 170, rx: 105, ry: 72, count: 34 },
+  { x: 240, y: 118, rx: 135, ry: 92, count: 54 },
+];
+
+const scattered = canopies.flatMap(({ x, y, rx, ry, count }, canopy) =>
+  Array.from({ length: count }, (_, i) => {
+    const angle = i * 2.39996 + canopy;
+    const reach = Math.sqrt((i + 0.5) / count);
+    return {
+      x: Math.round(x + Math.cos(angle) * reach * rx),
+      y: Math.round(y + Math.sin(angle) * reach * ry),
+      turn: Math.round((angle * 180) / Math.PI + 90) % 360,
+      dark: i % 4 === 0,
+    };
+  }),
+);
+
+const leaves = scattered.reduce<typeof scattered>((kept, leaf) => {
+  const crowded = kept.some(({ x, y }) => Math.hypot(x - leaf.x, y - leaf.y) < 19);
+  return crowded ? kept : [...kept, leaf];
+}, []);
+---
+
+<svg viewBox="0 0 480 430" aria-hidden="true">
+  <defs>
+    <path id="banyan-leaf" d="M0-15C9-8 9 5 0 15-9 5-9-8 0-15Z"></path>
+  </defs>
+  <g class="wood">
+    <path class="trunk" d="M204 412c16-14 22-60 22-112 0-60 6-110 14-150 8 40 14 90 14 150 0 52 6 98 22 112Z"></path>
+    <path stroke-width="9" d="M236 312C226 262 180 246 140 190M244 312c10-50 56-66 96-122"></path>
+    <path stroke-width="7" d="M112 200c-4 70 4 140-2 212M368 200c4 70-4 140 2 212"></path>
+    <path stroke-width="4" d="M74 200c4 80-4 140 0 212M168 220c-5 70 5 130 0 192M312 220c5 70-5 130 0 192M406 200c-4 80 4 140 0 212"></path>
+    <path stroke-width="2.5" d="M142 230c3 40-3 70 0 104M338 230c-3 40 3 70 0 104M196 240c3 30-3 50 0 76M284 240c-3 30 3 50 0 76"></path>
+    <path stroke-width="3" d="M40 412h400"></path>
+  </g>
+  {leaves.map(({ x, y, turn, dark }) => (
+    <use href="#banyan-leaf" class:list={{ dark }} transform={`translate(${x} ${y}) rotate(${turn})`} />
+  ))}
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .wood {
+    fill: none;
+    stroke: var(--primary);
+    stroke-linecap: round;
+  }
+
+  .trunk {
+    fill: var(--primary);
+    stroke: none;
+  }
+
+  use {
+    fill: var(--leaf);
+  }
+
+  .dark {
+    fill: var(--primary);
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import { whatsappLink } from '../config';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+---
+
+<a {...whatsappLink} aria-label="Message us on WhatsApp"><WhatsAppIcon /></a>
+
+<style>
+  a {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid var(--background);
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+  }
+
+  a:focus-visible {
+    border-radius: 50%;
+  }
+
+  /* Wider screens have the same link in the header. */
+  @media (min-width: 60rem) {
+    a {
+      display: none;
+    }
+  }
+</style>

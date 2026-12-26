@@ -1,0 +1,66 @@
+---
+import { site, whatsappLink } from '../config';
+import { getNavigation } from '../lib/links';
+import Contact from './Contact.astro';
+import FloatingWhatsApp from './FloatingWhatsApp.astro';
+import Logo from './Logo.astro';
+
+const items = await getNavigation();
+---
+
+<footer>
+  <div class="wrap">
+    <div>
+      <Logo full />
+      <p>Guidance for students and parents in {site.city}.</p>
+    </div>
+    <Contact />
+    <nav aria-label="Footer">
+      {items.map(({ label, href }) => <a href={href}>{label}</a>)}
+      <a {...whatsappLink}>WhatsApp</a>
+    </nav>
+  </div>
+  <FloatingWhatsApp />
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--leaf);
+  }
+
+  /* Extra room at the bottom keeps the floating button off the last links. */
+  .wrap {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.5rem 6rem;
+  }
+
+  p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 0.25rem 1.5rem;
+  }
+
+  nav a {
+    padding-block: 0.5rem;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 60rem) {
+    .wrap {
+      grid-template-columns: 1fr 18rem auto;
+      gap: 4rem;
+      padding-bottom: 2.5rem;
+    }
+
+    nav {
+      flex-direction: column;
+    }
+  }
+</style>

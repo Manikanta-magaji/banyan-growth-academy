@@ -1,0 +1,43 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'testimonials'>;
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<figure>
+  <blockquote><Content /></blockquote>
+  <figcaption>
+    <strong>{entry.data.name}</strong>
+    {entry.data.role && <span>{entry.data.role}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: var(--card, var(--section));
+  }
+
+  blockquote {
+    margin: 0 0 1.25rem;
+  }
+
+  blockquote :global(p + p) {
+    margin-top: 0.75rem;
+  }
+
+  figcaption {
+    display: grid;
+    font-size: 1rem;
+  }
+
+  strong {
+    color: var(--primary);
+  }
+</style>

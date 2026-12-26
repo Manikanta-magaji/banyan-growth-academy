@@ -1,0 +1,12 @@
+---
+import { site } from '../config';
+import Layout from '../layouts/Layout.astro';
+import { link } from '../lib/links';
+---
+
+<Layout title={`Page not found | ${site.name}`} description="This page could not be found." noindex>
+  <div class="wrap page">
+    <h1>Page not found</h1>
+    <p class="lead">The page may have moved. <a href={link('/')}>Go to the home page</a>.</p>
+  </div>
+</Layout>

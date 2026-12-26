@@ -1,0 +1,80 @@
+---
+import { render } from 'astro:content';
+import { site } from '../../config';
+import Layout from '../../layouts/Layout.astro';
+import { getArticles } from '../../lib/content';
+import { isoDate, readableDate } from '../../lib/dates';
+import { link } from '../../lib/links';
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { title, summary, date, draft } = article.data;
+const { Content } = await render(article);
+---
+
+<Layout title={`${title} | ${site.name}`} description={summary} published={date} noindex={draft}>
+  <article class="wrap page">
+    <a href={link('/articles/')}>All articles</a>
+    <h1>{title}</h1>
+    <p class="date">
+      {draft && <strong>Draft. </strong>}
+      <time datetime={isoDate(date)}>{readableDate(date)}</time>
+    </p>
+    <div class="prose"><Content /></div>
+  </article>
+</Layout>
+
+<style>
+  article {
+    max-width: calc(42rem + 2 * var(--gutter));
+  }
+
+  h1 {
+    margin-top: 1.5rem;
+  }
+
+  .date {
+    margin: 1rem 0 2.5rem;
+    font-size: 1rem;
+  }
+
+  .prose :global(> * + *) {
+    margin-top: 1.25rem;
+  }
+
+  .prose :global(h2) {
+    margin-top: 2.5rem;
+    font-size: 1.625rem;
+  }
+
+  .prose :global(h3) {
+    margin-top: 2rem;
+  }
+
+  .prose :global(:is(ul, ol)) {
+    margin-bottom: 0;
+    padding-left: 1.5rem;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.5rem;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--primary);
+  }
+
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--leaf);
+  }
+
+  .prose :global(img) {
+    height: auto;
+    border-radius: var(--radius);
+  }
+</style>

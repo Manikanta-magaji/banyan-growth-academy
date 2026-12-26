@@ -106,4 +106,3 @@ To build for a particular address yourself:
 ```sh
 SITE_URL=https://example.github.io BASE_PATH=/academy npm run build
 ```
-# banyan-grawth-academy

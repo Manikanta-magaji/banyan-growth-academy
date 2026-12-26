@@ -1,0 +1,40 @@
+---
+import Testimonial from '../components/Testimonial.astro';
+import { site } from '../config';
+import Layout from '../layouts/Layout.astro';
+import { getTestimonials } from '../lib/content';
+
+const testimonials = await getTestimonials();
+---
+
+<Layout
+  title={`Testimonials | ${site.name}`}
+  description={`What students and parents have said about their sessions with ${site.name}.`}
+  noindex={testimonials.length === 0}
+>
+  <div class="wrap page">
+    <h1>Testimonials</h1>
+    {
+      testimonials.length === 0 ? (
+        <p class="lead">There are no testimonials yet.</p>
+      ) : (
+        <div class="list">{testimonials.map((entry) => <Testimonial entry={entry} />)}</div>
+      )
+    }
+  </div>
+</Layout>
+
+<style>
+  .list {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .list {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+</style>

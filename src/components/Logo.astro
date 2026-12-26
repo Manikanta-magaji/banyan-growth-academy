@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.webp';
+import tree from '../assets/logo-tree.webp';
+import { site } from '../config';
+import { link } from '../lib/links';
+
+interface Props {
+  /** Shows the complete logo. Otherwise shows its tree beside the name, which stays readable when small. */
+  full?: boolean;
+}
+const { full = false } = Astro.props;
+---
+
+<a class="logo" href={link('/')}>
+  {
+    full ? (
+      <Image src={logo} alt={site.name} width={240} densities={[1, 2]} />
+    ) : (
+      <>
+        <Image src={tree} alt="" height={56} densities={[1, 2]} loading="eager" />
+        <span>{site.name}</span>
+      </>
+    )
+  }
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--primary);
+    font-family: var(--display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+</style>

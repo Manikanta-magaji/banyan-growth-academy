@@ -1,0 +1,47 @@
+---
+import { contact } from '../config';
+---
+
+<section id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <ul>
+    {contact.map(({ label, text, href }) => (
+      <li>
+        <button type="button" data-concealed-text={text} data-concealed-href={href}>{label}</button>
+      </li>
+    ))}
+  </ul>
+  <noscript><p>Please turn on JavaScript to see our contact details.</p></noscript>
+</section>
+
+<style>
+  h2 {
+    font-size: 1.375rem;
+  }
+
+  ul {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The revealed link is created in the browser, so it has no scoped class. */
+  li > :global(:is(button, a)) {
+    display: inline-block;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: var(--primary);
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  li > :global(:is(button, a):hover) {
+    text-decoration-thickness: 2px;
+  }
+</style>

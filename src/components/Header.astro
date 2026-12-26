@@ -1,0 +1,115 @@
+---
+import { whatsappLink } from '../config';
+import { getNavigation } from '../lib/links';
+import Logo from './Logo.astro';
+
+const items = await getNavigation();
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header class="wrap">
+  <Logo />
+
+  <nav class="wide" aria-label="Main">
+    {items.map(({ label, href }) => (
+      <a href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>
+    ))}
+    <a {...whatsappLink}>WhatsApp</a>
+  </nav>
+
+  <details class="narrow">
+    <summary>Menu</summary>
+    <nav aria-label="Main">
+      {items.map(({ label, href }) => (
+        <a href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+  </details>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('header details');
+  menu?.querySelector('nav')?.addEventListener('click', () => (menu.open = false));
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1rem;
+  }
+
+  a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--leaf);
+    text-decoration-thickness: 2px;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .wide a {
+    padding-block: 0.5rem;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .wide a:hover {
+    text-decoration: underline;
+  }
+
+  summary {
+    padding: 0.625rem 1.125rem;
+    border: 1px solid var(--primary);
+    border-radius: 2rem;
+    color: var(--primary);
+    font-weight: 500;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .narrow nav {
+    position: absolute;
+    inset: 100% var(--gutter) auto;
+    z-index: 5;
+    display: grid;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .narrow nav a {
+    padding-block: 0.75rem;
+    text-decoration: none;
+  }
+
+  .narrow nav a + a {
+    border-top: 1px solid var(--section);
+  }
+
+  @media (min-width: 60rem) {
+    .wide {
+      display: flex;
+      gap: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .narrow {
+      display: none;
+    }
+  }
+</style>
